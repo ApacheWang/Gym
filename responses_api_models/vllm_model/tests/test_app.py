@@ -3109,14 +3109,15 @@ class TestApp:
         assert data["output"][0]["content"][0]["text"] == routed_output_2
 
     @mark.parametrize("stream", [False, True])
-    def test_chat_reasoning_content_round_trips_across_tool_turns(self, monkeypatch, stream):
+    @mark.parametrize("visible", [None, "Literal documentation with <think>example</think>."])
+    def test_chat_reasoning_content_round_trips_across_tool_turns(self, monkeypatch, stream, visible):
         server = self._setup_server(monkeypatch)
         server.config.uses_reasoning_parser = server._converter.uses_reasoning_parser = True
         headers = {CHAT_REASONING_FORMAT_HEADER: CHAT_REASONING_FORMAT_STRUCTURED}
         server.config.reasoning_field = "reasoning_content"
 
         def completion(index, field, tool_call=None):
-            message = {"role": "assistant", "content": None if tool_call else "Finished", field: f"Thought {index}"}
+            message = {"role": "assistant", "content": visible if tool_call else "Finished", field: f"Thought {index}"}
             if tool_call:
                 # An upstream may supply both aliases. The harness should receive one copy.
                 message.update(tool_calls=[tool_call], reasoning="Thought 1")
@@ -3159,7 +3160,7 @@ class TestApp:
                 client.post("/v1/chat/completions", headers=headers, json={"messages": messages, "stream": stream})
             )
             assert first["role"] == "assistant"
-            assert first.get("content") in (None, "")
+            assert (first.get("content") or None) == visible
             assert first["reasoning_content"] == "Thought 1"
             assert "reasoning" not in first
             assert first["tool_calls"] == [tool_call]
@@ -3180,11 +3181,14 @@ class TestApp:
 
         replayed = upstream.await_args_list[1].kwargs["messages"]
         assert replayed[1]["reasoning_content"] == "Thought 1"
+        assert (replayed[1].get("content") or None) == visible
         assert "reasoning" not in replayed[1]
         assert replayed[1]["tool_calls"] == [tool_call]
         assert replayed[2] == {"role": "tool", "tool_call_id": "call1", "content": "ok"}
         for call in upstream.await_args_list:
-            assert CHAT_REASONING_FORMAT_HEADER not in (call.kwargs.get("extra_headers") or {})
+            assert CHAT_REASONING_FORMAT_HEADER.lower() not in {
+                name.lower() for name in (call.kwargs.get("_headers") or {})
+            }
 
     @mark.parametrize("stream", [False, True])
     def test_one_proxy_serves_inline_and_structured_chat_concurrently(self, monkeypatch, stream):
@@ -3199,7 +3203,9 @@ class TestApp:
             if pending == 2:
                 ready.set()
             await asyncio.wait_for(ready.wait(), timeout=5)
-            assert CHAT_REASONING_FORMAT_HEADER not in (request.get("extra_headers") or {})
+            assert CHAT_REASONING_FORMAT_HEADER.lower() not in {
+                name.lower() for name in (request.get("_headers") or {})
+            }
             return {
                 "id": "test",
                 "model": "test",
