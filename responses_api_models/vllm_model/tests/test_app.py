@@ -43,6 +43,8 @@ from nemo_gym import PARENT_DIR
 from nemo_gym.client import SESSION_ID_KEY, NeMoGymAsyncOpenAI, PermanentEndpointError, ServerClient, raise_for_status
 from nemo_gym.config import GlobalConfigDictParser, GlobalConfigDictParserConfig
 from nemo_gym.core import (
+    CHAT_REASONING_FORMAT_HEADER,
+    CHAT_REASONING_FORMAT_STRUCTURED,
     CHAT_REQUEST_PROVIDER_EXTENSION_FIELDS,
     FailureBoundary,
     FailureHeader,
@@ -79,7 +81,6 @@ from nemo_gym.core import (
     encode_model_sampling,
     rollout_context,
 )
-from nemo_gym.core.chat_reasoning import CHAT_REASONING_FORMAT_HEADER, CHAT_REASONING_FORMAT_STRUCTURED
 from nemo_gym.models import (
     PROPAGATED_REFUSAL_CODE_ATTRIBUTE,
     CaptureStore,

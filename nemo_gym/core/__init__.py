@@ -22,6 +22,8 @@ from nemo_gym._public_api import lazy_exports
 
 
 if TYPE_CHECKING:
+    from nemo_gym.core.chat_reasoning import CHAT_REASONING_FORMAT_HEADER, CHAT_REASONING_FORMAT_STRUCTURED
+    from nemo_gym.core.correlation import CLIENT_SESSION_HEADER
     from nemo_gym.core.episode_context import (
         current_rollout_id,
         current_rollout_skips_token_capture,
@@ -199,7 +201,10 @@ _PUBLIC_API = {
     "AGENT_TIMEOUT": "failure_kinds",
     "BaseEpisodeRequest": "episode_types",
     "BaseEpisodeResponse": "episode_types",
+    "CHAT_REASONING_FORMAT_HEADER": "chat_reasoning",
+    "CHAT_REASONING_FORMAT_STRUCTURED": "chat_reasoning",
     "CHAT_REQUEST_PROVIDER_EXTENSION_FIELDS": "responses_api_types",
+    "CLIENT_SESSION_HEADER": "correlation",
     "ENVIRONMENT_SERVER_FAILED": "failure_kinds",
     "EPISODE_FAILED": "failure_kinds",
     "GIT_WORKTREE_COMMIT_REJECTED": "failure_kinds",

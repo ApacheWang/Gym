@@ -6,7 +6,7 @@
 from typing import Any
 
 from nemo_gym._moved_paths import moved_names_getattr
-from nemo_gym.core import NeMoGymResponseReasoningItem, NeMoGymSummary
+from nemo_gym.core.responses_api_types import NeMoGymResponseReasoningItem, NeMoGymSummary
 from nemo_gym.models.anthropic_converter import AnthropicConverter
 from nemo_gym.models.chat_completions_converter import ChatCompletionsConverter
 from nemo_gym.models.token_capture.fingerprint import assistant_fingerprint

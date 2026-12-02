@@ -39,6 +39,8 @@ from nemo_gym.client import MAX_NUM_TRIES, SESSION_ID_KEY, NeMoGymAsyncOpenAI
 from nemo_gym.client.http_client import _redacted_url
 from nemo_gym.config import model_call_sampling_config
 from nemo_gym.core import (
+    CHAT_REASONING_FORMAT_HEADER,
+    CHAT_REASONING_FORMAT_STRUCTURED,
     MODEL_SAMPLING_HEADER,
     MODEL_SAMPLING_NULL,
     REQUIRED_TOKEN_METADATA_FIELDS,
@@ -56,7 +58,6 @@ from nemo_gym.core import (
     current_session_key,
     failure_report_for,
 )
-from nemo_gym.core.chat_reasoning import CHAT_REASONING_FORMAT_HEADER, CHAT_REASONING_FORMAT_STRUCTURED
 from nemo_gym.models import (
     PROPAGATED_REFUSAL_CODE_ATTRIBUTE,
     BaseResponsesAPIModelConfig,

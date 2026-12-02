@@ -62,6 +62,9 @@ from nemo_gym.agents import (
 from nemo_gym.client import get_response_json, raise_for_status
 from nemo_gym.config import ModelServerRef, ResourcesServerRef, get_global_config_dict
 from nemo_gym.core import (
+    CHAT_REASONING_FORMAT_HEADER,
+    CHAT_REASONING_FORMAT_STRUCTURED,
+    CLIENT_SESSION_HEADER,
     MODEL_CONTEXT_LIMIT,
     MODEL_REQUEST_ERROR,
     MODEL_TRANSPORT_ERROR,
@@ -81,8 +84,6 @@ from nemo_gym.core import (
     UnsupportedContentError,
     split_text_and_media,
 )
-from nemo_gym.core.chat_reasoning import CHAT_REASONING_FORMAT_HEADER, CHAT_REASONING_FORMAT_STRUCTURED
-from nemo_gym.core.correlation import CLIENT_SESSION_HEADER
 from nemo_gym.models import CaptureStore
 from nemo_gym.rollouts import (
     await_model_call_capture_quiescence,
